@@ -24,6 +24,7 @@
         <ul class="nav">
           <li><a href="#terminal">Build</a></li>
           <li><a href="#how">How it works</a></li>
+          <li><a href="#models">Models</a></li>
           <li><a href="#output">Output</a></li>
           <li><a href="#check">Check</a></li>
           <li><a href="#demo">Try it</a></li>
@@ -121,10 +122,53 @@ Wrote cifarium-out: 20 files, 51.3 MB on disk; a first visit downloads 51.2 MB
       </div>
     </section>
 
+    <section class="section" id="models">
+      <div class="container">
+        <p class="kicker">// 03 - Examples, not limits</p>
+        <h2>One build step. Any model.</h2>
+        <p class="lede">Every build ends the same way: a static folder with a model inside. What that model does is the only thing that changes.</p>
+
+        <ul class="kinds">
+          <li class="kind">
+            <h3>Classify</h3>
+            <p class="kind__what">Give a text a label.</p>
+            <p class="kind__examples">Support triage, sentiment, spam, intent, moderation.</p>
+            <p class="kind__meta"><span>Sentence embeddings</span><span class="kind__status">Works today</span></p>
+          </li>
+          <li class="kind">
+            <h3>Decide without examples</h3>
+            <p class="kind__what">Does this label fit?</p>
+            <p class="kind__examples">Contract clauses, incident severity, topic tagging in many languages.</p>
+            <p class="kind__meta"><span>Zero-shot NLI</span><span class="kind__status">Works today</span></p>
+          </li>
+          <li class="kind">
+            <h3>Find by meaning</h3>
+            <p class="kind__what">Match what a text means, not what it says.</p>
+            <p class="kind__examples">Docs search, related posts, your own notes.</p>
+            <p class="kind__meta"><span>Multilingual embeddings</span><span class="kind__status">Next</span></p>
+          </li>
+          <li class="kind">
+            <h3>Generate and extract</h3>
+            <p class="kind__what">A short answer or structured fields.</p>
+            <p class="kind__examples">Ticket summaries, <code>{amount, date, order_id}</code>, reranking.</p>
+            <p class="kind__meta"><span>Any ONNX model</span><span class="kind__status">Later</span></p>
+          </li>
+          <li class="kind kind--open">
+            <h3>Your model here</h3>
+            <p class="kind__what">The slot stays open.</p>
+            <p class="kind__examples">If it runs in a browser, it can live in the folder. New model, same pipeline, same output.</p>
+            <p class="kind__meta"><span>Whatever you bring</span><span class="kind__status">Your call</span></p>
+          </li>
+        </ul>
+
+        <p class="caption">The catalog changes. The folder doesn't.</p>
+      </div>
+    </section>
+
     <section class="section section--panel" id="output">
       <div class="container split">
         <div>
-          <p class="kicker">// 03 - Output</p>
+          <p class="kicker">// 04 - Output</p>
           <h2>A folder, not a service.</h2>
           <p class="lede">A build writes static files you can publish as they are. None of them holds the text of your examples - reports included.</p>
           <ul class="ticks">
@@ -155,7 +199,7 @@ Wrote cifarium-out: 20 files, 51.3 MB on disk; a first visit downloads 51.2 MB
 
     <section class="section" id="check">
       <div class="container">
-        <p class="kicker">// 04 - Check</p>
+        <p class="kicker">// 05 - Check</p>
         <h2>Before every deploy.</h2>
         <p class="lede"><code>cifarium check</code> serves the folder the way a host would, loads the model in Chrome as your page does and judges four things against the report of the build.</p>
 
@@ -171,7 +215,7 @@ Wrote cifarium-out: 20 files, 51.3 MB on disk; a first visit downloads 51.2 MB
 
     <section class="section" id="demo">
       <div class="container">
-        <p class="kicker">// 05 - Try it</p>
+        <p class="kicker">// 06 - Try it</p>
         <h2>Type a support message.</h2>
         <p class="lede">A real model, built by cifarium from 20 examples, runs in this page. Nothing you type leaves your device.</p>
 
@@ -211,7 +255,7 @@ Wrote cifarium-out: 20 files, 51.3 MB on disk; a first visit downloads 51.2 MB
 
     <section class="section section--panel" id="faq">
       <div class="container">
-        <p class="kicker">// 06 - FAQ</p>
+        <p class="kicker">// 07 - FAQ</p>
         <h2>Questions, answered.</h2>
 
         <div class="faq">
