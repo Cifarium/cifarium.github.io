@@ -22,11 +22,11 @@
       <a class="wordmark" href="#top">Cifarium</a>
       <nav aria-label="Main">
         <ul class="nav">
-          <li><a href="#demo">Try it</a></li>
           <li><a href="#terminal">Build</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#output">Output</a></li>
           <li><a href="#check">Check</a></li>
+          <li><a href="#demo">Try it</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a class="nav__github" href="https://github.com/Cifarium/cifarium">GitHub</a></li>
         </ul>
@@ -63,9 +63,115 @@
       </div>
     </section>
 
+    <section class="section section--panel" id="terminal">
+      <div class="container">
+        <p class="kicker">// 01 - Build</p>
+        <h2>One command.</h2>
+        <p class="lede">Point it at a dozen examples: cifarium runs the candidate models in the Chrome you already have, lightest first, and keeps the first one that gets enough of them right.</p>
+
+        <div class="terminal">
+          <div class="terminal__bar" aria-hidden="true">
+            <span class="dot dot--lime"></span>
+            <span class="dot dot--white"></span>
+            <span class="dot dot--blue"></span>
+            <span class="terminal__title">cifarium</span>
+          </div>
+<pre><code><span class="t-prompt">$ cifarium build</span>
+
+Every candidate:
+  model                          recipe          first load  verdict    reason
+  all-minilm-l6-v2               embed-centroid      51.2 MB  passed     got 15 of 15 examples (100%)
+  mobilebert-uncased-mnli        zero-shot           55.2 MB  license    license unknown does not pass `license: permissive`
+  bge-small-en-v1.5              embed-centroid      62.2 MB  not-tried  a lighter model already passed
+  ...
+
+Chosen: all-minilm-l6-v2 (Xenova/all-MiniLM-L6-v2, q8 on the processor, license apache-2.0)
+  accuracy      15 of 15 examples (100%), pass rate 85%
+  first load    51.2 MB: 23.7 MB model and 27.5 MB engine
+  per example   11.3 ms median, 95th percentile 14.3 ms, first call 107.6 ms
+Wrote cifarium-out: 20 files, 51.3 MB on disk; a first visit downloads 51.2 MB
+<span class="cursor" aria-hidden="true"></span></code></pre>
+        </div>
+        <p class="caption">Real build output, abridged. The first build downloads about 51 MB and takes under a minute; a build with the files already cached took 8 seconds on a laptop without a graphics card.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <p class="kicker">// 02 - How it works</p>
+        <h2>Examples in, folder out.</h2>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3>Write examples</h3>
+            <p><code>cifarium.yaml</code> names the task. <code>examples.jsonl</code> holds 10-20 lines like <code>{"input": "...", "expected": "billing"}</code>, at least two for every label.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3>Build in Chrome</h3>
+            <p>Every candidate model runs on your examples in the Chrome you already have. The lightest model that passes the pass rate wins.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3>Ship the folder</h3>
+            <p><code>cifarium-out/</code> holds the model, the runtime and an example page. Copy it to any static host - no server, no API keys.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--panel" id="output">
+      <div class="container split">
+        <div>
+          <p class="kicker">// 03 - Output</p>
+          <h2>A folder, not a service.</h2>
+          <p class="lede">A build writes static files you can publish as they are. None of them holds the text of your examples - reports included.</p>
+          <ul class="ticks">
+            <li>The smallest model that passed your examples</li>
+            <li>Runtime, worker and an example page</li>
+            <li>Hosting headers for Netlify, Cloudflare Pages, Vercel and nginx</li>
+            <li><code>report.md</code> and <code>report.json</code>: why this model, not the others</li>
+          </ul>
+          <p class="caption">GitHub Pages cannot set headers: the model still works there, in one thread. The hosting files cover the multi-threaded setup.</p>
+        </div>
+
+        <div class="tree">
+          <div class="tree__bar"><span>cifarium-out/</span><span class="tree__hint">static files</span></div>
+<pre><code><span class="dir">cifarium-out/</span>
+  index.html, index.js, index.css
+  cifarium.js            <span class="note">the runtime your page imports</span>
+  cifarium-worker.js     <span class="note">its background thread</span>
+  cifarium.json          <span class="note">model, labels, files, sizes</span>
+  vendor/transformers-4.3.2/
+  models/&lt;revision&gt;/&lt;model&gt;/
+  data/labels.bin
+  hosting/
+  LICENSES.txt
+  report.md, report.json</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="check">
+      <div class="container">
+        <p class="kicker">// 04 - Check</p>
+        <h2>Before every deploy.</h2>
+        <p class="lede"><code>cifarium check</code> serves the folder the way a host would, loads the model in Chrome as your page does and judges four things against the report of the build.</p>
+
+        <ul class="checks">
+          <li><span class="check__tag">examples</span> the share of right answers against the pass rate</li>
+          <li><span class="check__tag">isolation</span> page and worker are cross-origin isolated, with as many threads as the cores allow</li>
+          <li><span class="check__tag">speed</span> the usual answer against <code>max_latency_ms</code></li>
+          <li><span class="check__tag">first load</span> the bytes the page downloads match what the report counted</li>
+        </ul>
+        <p class="caption">It writes nothing, locally or elsewhere, and ends with an exit code: 0 passed, 1 failed, 2 bad input, 3 environment error. Run it in CI before a deploy.</p>
+      </div>
+    </section>
+
     <section class="section" id="demo">
       <div class="container">
-        <p class="kicker">// 01 - Try it</p>
+        <p class="kicker">// 05 - Try it</p>
         <h2>Type a support message.</h2>
         <p class="lede">A real model, built by cifarium from 20 examples, runs in this page. Nothing you type leaves your device.</p>
 
@@ -100,112 +206,6 @@
         </div>
 
         <p class="caption">The build chose all-MiniLM-L6-v2: 51.2 MB on a first visit, served as static files from this page. On GitHub Pages it runs in one thread - the multi-threaded setup needs two response headers, and GitHub Pages cannot set them. Scores compare labels within one answer; their scale depends on the build.</p>
-      </div>
-    </section>
-
-    <section class="section section--panel" id="terminal">
-      <div class="container">
-        <p class="kicker">// 02 - Build</p>
-        <h2>One command.</h2>
-        <p class="lede">Point it at a dozen examples: cifarium runs the candidate models in the Chrome you already have, lightest first, and keeps the first one that gets enough of them right.</p>
-
-        <div class="terminal">
-          <div class="terminal__bar" aria-hidden="true">
-            <span class="dot dot--lime"></span>
-            <span class="dot dot--white"></span>
-            <span class="dot dot--blue"></span>
-            <span class="terminal__title">cifarium</span>
-          </div>
-<pre><code><span class="t-prompt">$ cifarium build</span>
-
-Every candidate:
-  model                          recipe          first load  verdict    reason
-  all-minilm-l6-v2               embed-centroid      51.2 MB  passed     got 15 of 15 examples (100%)
-  mobilebert-uncased-mnli        zero-shot           55.2 MB  license    license unknown does not pass `license: permissive`
-  bge-small-en-v1.5              embed-centroid      62.2 MB  not-tried  a lighter model already passed
-  ...
-
-Chosen: all-minilm-l6-v2 (Xenova/all-MiniLM-L6-v2, q8 on the processor, license apache-2.0)
-  accuracy      15 of 15 examples (100%), pass rate 85%
-  first load    51.2 MB: 23.7 MB model and 27.5 MB engine
-  per example   11.3 ms median, 95th percentile 14.3 ms, first call 107.6 ms
-Wrote cifarium-out: 20 files, 51.3 MB on disk; a first visit downloads 51.2 MB
-<span class="cursor" aria-hidden="true"></span></code></pre>
-        </div>
-        <p class="caption">Real build output, abridged. The first build downloads about 51 MB and takes under a minute; a build with the files already cached took 8 seconds on a laptop without a graphics card.</p>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <div class="container">
-        <p class="kicker">// 03 - How it works</p>
-        <h2>Examples in, folder out.</h2>
-
-        <ol class="steps">
-          <li class="step">
-            <span class="step__num" aria-hidden="true">01</span>
-            <h3>Write examples</h3>
-            <p><code>cifarium.yaml</code> names the task. <code>examples.jsonl</code> holds 10-20 lines like <code>{"input": "...", "expected": "billing"}</code>, at least two for every label.</p>
-          </li>
-          <li class="step">
-            <span class="step__num" aria-hidden="true">02</span>
-            <h3>Build in Chrome</h3>
-            <p>Every candidate model runs on your examples in the Chrome you already have. The lightest model that passes the pass rate wins.</p>
-          </li>
-          <li class="step">
-            <span class="step__num" aria-hidden="true">03</span>
-            <h3>Ship the folder</h3>
-            <p><code>cifarium-out/</code> holds the model, the runtime and an example page. Copy it to any static host - no server, no API keys.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section--panel" id="output">
-      <div class="container split">
-        <div>
-          <p class="kicker">// 04 - Output</p>
-          <h2>A folder, not a service.</h2>
-          <p class="lede">A build writes static files you can publish as they are. None of them holds the text of your examples - reports included.</p>
-          <ul class="ticks">
-            <li>The smallest model that passed your examples</li>
-            <li>Runtime, worker and an example page</li>
-            <li>Hosting headers for Netlify, Cloudflare Pages, Vercel and nginx</li>
-            <li><code>report.md</code> and <code>report.json</code>: why this model, not the others</li>
-          </ul>
-          <p class="caption">GitHub Pages cannot set headers: the model still works there, in one thread. The hosting files cover the multi-threaded setup.</p>
-        </div>
-
-        <div class="tree">
-          <div class="tree__bar"><span>cifarium-out/</span><span class="tree__hint">static files</span></div>
-<pre><code><span class="dir">cifarium-out/</span>
-  index.html, index.js, index.css
-  cifarium.js            <span class="note">the runtime your page imports</span>
-  cifarium-worker.js     <span class="note">its background thread</span>
-  cifarium.json          <span class="note">model, labels, files, sizes</span>
-  vendor/transformers-4.3.2/
-  models/&lt;revision&gt;/&lt;model&gt;/
-  data/labels.bin
-  hosting/
-  LICENSES.txt
-  report.md, report.json</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="check">
-      <div class="container">
-        <p class="kicker">// 05 - Check</p>
-        <h2>Before every deploy.</h2>
-        <p class="lede"><code>cifarium check</code> serves the folder the way a host would, loads the model in Chrome as your page does and judges four things against the report of the build.</p>
-
-        <ul class="checks">
-          <li><span class="check__tag">examples</span> the share of right answers against the pass rate</li>
-          <li><span class="check__tag">isolation</span> page and worker are cross-origin isolated, with as many threads as the cores allow</li>
-          <li><span class="check__tag">speed</span> the usual answer against <code>max_latency_ms</code></li>
-          <li><span class="check__tag">first load</span> the bytes the page downloads match what the report counted</li>
-        </ul>
-        <p class="caption">It writes nothing, locally or elsewhere, and ends with an exit code: 0 passed, 1 failed, 2 bad input, 3 environment error. Run it in CI before a deploy.</p>
       </div>
     </section>
 
