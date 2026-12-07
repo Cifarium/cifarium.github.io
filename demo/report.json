@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "cifarium": "0.0.1",
+  "outcome": "built",
+  "exitCode": 0,
+  "task": "classify",
+  "settings": {
+    "file": "cifarium.yaml",
+    "passRate": 0.85,
+    "limits": {
+      "maxSizeMb": 300.0,
+      "maxLatencyMs": null
+    },
+    "license": "permissive",
+    "host": "bundle"
+  },
+  "examples": {
+    "file": "examples.jsonl",
+    "count": 20,
+    "labels": [
+      "new_card",
+      "card_security",
+      "transfers",
+      "top_up"
+    ]
+  },
+  "device": {
+    "browser": {
+      "name": "Chrome",
+      "version": 158,
+      "headless": true
+    },
+    "webgpu": {
+      "vendor": "intel",
+      "architecture": "gen-12lp",
+      "isFallbackAdapter": false
+    },
+    "threads": 4,
+    "crossOriginIsolated": true
+  },
+  "chosen": {
+    "id": "all-minilm-l6-v2",
+    "model": "Xenova/all-MiniLM-L6-v2",
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "recipe": "embed-centroid",
+    "license": "apache-2.0",
+    "variant": "cpu",
+    "dtype": "q8",
+    "firstLoad": {
+      "bytes": 51193942,
+      "engineBytes": 27502751,
+      "dataBytes": 6144,
+      "modelBytes": 23685047
+    },
+    "oneThread": {
+      "firstMs": 82.22,
+      "medianMs": 11.94,
+      "p95Ms": 13.92,
+      "calls": 5
+    },
+    "oneThreadError": null
+  },
+  "candidates": [
+    {
+      "id": "all-minilm-l6-v2",
+      "model": "Xenova/all-MiniLM-L6-v2",
+      "recipe": "embed-centroid",
+      "license": "apache-2.0",
+      "verdict": "passed",
+      "reason": "got 19 of 20 examples (95%)",
+      "firstLoadBytes": 51193942,
+      "evaluation": {
+        "correct": 19,
+        "total": 20,
+        "accuracy": 0.95,
+        "margin": 0.1,
+        "interval": {
+          "low": 0.7639,
+          "high": 0.9911
+        },
+        "misses": [
+          {
+            "line": 18,
+            "expected": "top_up",
+            "predicted": "new_card",
+            "score": 0.5284,
+            "expectedScore": 0.4435
+          }
+        ]
+      },
+      "speed": {
+        "loadMs": 2434.11,
+        "firstMs": 156.09,
+        "medianMs": 19.79,
+        "p95Ms": 35.03,
+        "calls": 19,
+        "threads": 4,
+        "crossOriginIsolated": true
+      }
+    },
+    {
+      "id": "mobilebert-uncased-mnli",
+      "model": "Xenova/mobilebert-uncased-mnli",
+      "recipe": "zero-shot",
+      "license": "unknown",
+      "verdict": "license",
+      "reason": "license unknown does not pass `license: permissive`",
+      "firstLoadBytes": 55182804,
+      "evaluation": null,
+      "speed": null
+    },
+    {
+      "id": "bge-small-en-v1.5",
+      "model": "Xenova/bge-small-en-v1.5",
+      "recipe": "embed-centroid",
+      "license": "mit",
+      "verdict": "not-tried",
+      "reason": "a lighter model already passed",
+      "firstLoadBytes": 62235766,
+      "evaluation": null,
+      "speed": null
+    },
+    {
+      "id": "nli-deberta-v3-xsmall",
+      "model": "Xenova/nli-deberta-v3-xsmall",
+      "recipe": "zero-shot",
+      "license": "apache-2.0",
+      "verdict": "not-tried",
+      "reason": "a lighter model already passed",
+      "firstLoadBytes": 123407311,
+      "evaluation": null,
+      "speed": null
+    },
+    {
+      "id": "multilingual-e5-small",
+      "model": "Xenova/multilingual-e5-small",
+      "recipe": "embed-centroid",
+      "license": "mit",
+      "verdict": "not-tried",
+      "reason": "a lighter model already passed",
+      "firstLoadBytes": 162900911,
+      "evaluation": null,
+      "speed": null
+    },
+    {
+      "id": "paraphrase-multilingual-minilm-l12-v2",
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "recipe": "embed-centroid",
+      "license": "apache-2.0",
+      "verdict": "not-tried",
+      "reason": "a lighter model already passed",
+      "firstLoadBytes": 162901103,
+      "evaluation": null,
+      "speed": null
+    },
+    {
+      "id": "embeddinggemma-300m",
+      "model": "onnx-community/embeddinggemma-300m-ONNX",
+      "recipe": "embed-centroid",
+      "license": "gemma",
+      "verdict": "license",
+      "reason": "license gemma does not pass `license: permissive`",
+      "firstLoadBytes": 244155030,
+      "evaluation": null,
+      "speed": null
+    },
+    {
+      "id": "mdeberta-v3-base-xnli",
+      "model": "Xenova/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+      "recipe": "zero-shot",
+      "license": "mit",
+      "verdict": "size",
+      "reason": "first load is 382.5 MB (355.0 MB model and 27.5 MB engine), over `limits.max_size_mb: 300`",
+      "firstLoadBytes": 382499587,
+      "evaluation": null,
+      "speed": null
+    }
+  ]
+}

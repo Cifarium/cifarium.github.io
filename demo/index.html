@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cifarium example</title>
+<!--
+  An example page for this build: one text box, one button. The first click loads the model
+  (the files of this folder, nothing else), the next ones name the label of the text.
+  Its script is index.js and its style index.css, files of their own and nothing inline, so the
+  page works under a strict Content-Security-Policy too (the comments of hosting/_headers say
+  what the model needs). Every build writes the three files again, so copy them before you
+  change them. Serve the folder over http or https: a page opened from file:// cannot start the
+  background thread.
+-->
+<link rel="stylesheet" href="./index.css">
+<script type="module" src="./index.js"></script>
+</head>
+<body data-state="created">
+<main>
+  <h1>cifarium example</h1>
+  <p id="about">Reading cifarium.json&hellip;</p>
+
+  <form id="form">
+    <label for="text">Text to classify</label>
+    <textarea id="text" rows="4" placeholder="Type a text here"></textarea>
+    <button id="go" type="submit" disabled>Load the model</button>
+    <progress id="bar" max="100" value="0" hidden></progress>
+  </form>
+
+  <p id="result" aria-live="polite"></p>
+  <p id="scores"></p>
+  <p id="error" role="alert" hidden></p>
+
+  <details>
+    <summary>About this build</summary>
+    <pre id="info">Not loaded yet.</pre>
+  </details>
+</main>
+</body>
+</html>
